@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise - Create account</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="card form-narrow">
+    <h1>SpendWise</h1>
+    <h2>Create account</h2>
+    <div id="message" class="message hidden" role="alert"></div>
+    <form id="auth-form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" maxlength="100" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="password">Password (at least 8 characters)</label>
+        <input id="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+      </div>
+      <button class="full" type="submit" id="submit-button">Register</button>
+    </form>
+    <p class="muted">Already registered? <a href="login.html">Log in</a></p>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="container">
+    <div class="row between">
+      <h1>Dashboard</h1>
+      <div class="row">
+        <div class="field">
+          <label for="month">Month</label>
+          <input id="month" type="month">
+        </div>
+        <button id="csv-button" class="secondary" type="button">Download CSV</button>
+        <button id="pdf-button" class="secondary" type="button">Download PDF</button>
+      </div>
+    </div>
+
+    <div id="message" class="message hidden" role="alert"></div>
+
+    <section class="grid cols-4" aria-label="Summary">
+      <div class="card stat"><div class="label">Income</div><div class="value positive" id="income">-</div></div>
+      <div class="card stat"><div class="label">Expenses</div><div class="value negative" id="expense">-</div></div>
+      <div class="card stat"><div class="label">Savings</div><div class="value" id="savings">-</div></div>
+      <div class="card stat"><div class="label">Unread alerts</div><div class="value" id="alert-count">-</div></div>
+    </section>
+
+    <section class="grid cols-2">
+      <div class="card">
+        <h2>Spending by category</h2>
+        <div class="chart-box"><canvas id="pie-chart" aria-label="Spending by category"></canvas></div>
+        <p id="pie-empty" class="muted hidden">No expenses in this month.</p>
+      </div>
+      <div class="card">
+        <h2>Income vs expense (last 6 months)</h2>
+        <div class="chart-box"><canvas id="bar-chart" aria-label="Income versus expense"></canvas></div>
+      </div>
+    </section>
+
+    <section class="grid cols-2">
+      <div class="card">
+        <div class="row between"><h2>Budgets</h2><a href="budgets.html">Manage</a></div>
+        <div id="budget-list"></div>
+        <p id="budget-empty" class="muted hidden">No budgets for this month. <a href="budgets.html">Create one</a>.</p>
+      </div>
+      <div class="card">
+        <h2>Alerts</h2>
+        <div id="alert-list"></div>
+        <p id="alert-empty" class="muted hidden">No unread alerts.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

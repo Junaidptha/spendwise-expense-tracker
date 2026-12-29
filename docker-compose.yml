@@ -1,0 +1,40 @@
+# Starts PostgreSQL + the SpendWise app with one command:   docker compose up --build
+# Variables are read from the ".env" file next to this file (copy .env.example to .env first).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-spendwise}
+      POSTGRES_USER: ${DB_USERNAME:-spendwise}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Please set DB_PASSWORD in the .env file}
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps your data after "docker compose down"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy   # wait until PostgreSQL accepts connections
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db                    # "db" is the service name above (Docker's internal DNS)
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-spendwise}
+      DB_USERNAME: ${DB_USERNAME:-spendwise}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Please set JWT_SECRET in the .env file}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-120}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+
+volumes:
+  pgdata:

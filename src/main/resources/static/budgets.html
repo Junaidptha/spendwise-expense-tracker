@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise - Budgets</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="container">
+    <div class="row between">
+      <h1>Budgets</h1>
+      <div class="field"><label for="month">Month</label><input id="month" type="month"></div>
+    </div>
+
+    <div id="message" class="message hidden" role="alert"></div>
+
+    <section class="card">
+      <h2 id="form-title">Add budget</h2>
+      <form id="budget-form" class="row">
+        <div class="field"><label for="b-category">Expense category</label><select id="b-category" required></select></div>
+        <div class="field"><label for="b-month">Month</label><input id="b-month" type="month" required></div>
+        <div class="field"><label for="b-limit">Monthly limit</label><input id="b-limit" type="number" step="0.01" min="0.01" required></div>
+        <button type="submit" id="b-submit">Add</button>
+        <button type="button" id="b-cancel" class="secondary hidden">Cancel edit</button>
+      </form>
+      <p class="muted">Green: under 80% used. Orange: 80% to 100%. Red: over 100%. You get an alert when a budget crosses 80% and 100%.</p>
+    </section>
+
+    <section class="card">
+      <h2>Budgets for the selected month</h2>
+      <div id="budget-list"></div>
+      <p id="budget-empty" class="muted hidden">No budgets for this month yet.</p>
+    </section>
+
+    <section class="card">
+      <h2>Alerts</h2>
+      <div id="alert-list"></div>
+      <p id="alert-empty" class="muted hidden">No alerts.</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/budgets.js"></script>
+</body>
+</html>
